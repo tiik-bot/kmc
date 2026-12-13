@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="KMC 数学大会 公式サイト"><title>KMC 数学大会</title>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="数学大会 公式サイト"><title>数学大会</title>
 <style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:white;color:#243246;font:13px system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 16px;border-bottom:1px solid #e2e5e9;flex:none;flex-wrap:wrap}nav{display:flex;gap:18px}a{color:inherit;text-decoration:underline;text-underline-offset:3px}a[aria-current=page]{font-weight:700;text-decoration:none}.fallback{color:#56616e;font-size:12px}iframe{display:block;flex:1;width:100%;min-height:0;border:0}noscript{padding:20px}@media(max-width:500px){header{padding:7px 10px;gap:6px}nav{gap:12px}}</style></head>
 <body><header><nav aria-label="ページ切替"><a id="home" href="./">ホーム</a><a id="exam" href="?page=exam">大会解答</a></nav><a class="fallback" id="direct" target="_blank" rel="noopener noreferrer">表示できない場合（直接開く）</a></header>
-<iframe id="kmc" title="KMC 数学大会"></iframe><noscript>JavaScriptを有効にしてから再読み込みしてください。</noscript>
+<iframe id="kmc" title="数学大会"></iframe><noscript>JavaScriptを有効にしてから再読み込みしてください。</noscript>
 <script>
 const GAS_URL = "https://script.google.com/a/macros/tsukukoma-gafe.org/s/AKfycbxtFwAfc7pPu0Bg3hgrKthSuWPS2cehnOuwdbUHOM0NFuSdp_I-l4KVEVqGDvxNQYBM4w/exec";
 const frame=document.getElementById('kmc');
@@ -11,14 +11,16 @@ const page=current.searchParams.get('page')==='exam'?'exam':'home';
 const direct=new URL(GAS_URL);if(page==='exam')direct.searchParams.set('page','exam');
 document.getElementById('direct').href=direct.href;
 document.getElementById(page).setAttribute('aria-current','page');
-if(page==='exam')document.title='大会解答 | KMC 数学大会';
+if(page==='exam')document.title='大会解答 | 数学大会';
 const embed=new URL(direct);embed.searchParams.set('embed','1');
 // Accept only navigation messages from the GAS frame or one of its nested frames.
 function isChildOfFrame(w){try{for(let i=0;w&&i<8;i++){if(w===frame.contentWindow)return true;const parent=w.parent;if(parent===w)return false;w=parent;}}catch(e){}return false;}
 window.addEventListener('message',e=>{
   let host;try{const u=new URL(e.origin);if(u.protocol!=='https:')return;host=u.hostname;}catch(err){return;}
   if(host!=='script.google.com'&&host!=='script.googleusercontent.com'&&!host.endsWith('.googleusercontent.com'))return;
-  if(!isChildOfFrame(e.source)||!e.data||e.data.type!=='kmc-navigation'||!['home','exam'].includes(e.data.page))return;
+  if(!isChildOfFrame(e.source)||!e.data)return;
+  if(e.data.type==='kmc-brand'&&typeof e.data.brand==='string'&&e.data.brand.length>0&&e.data.brand.length<=60){document.title=e.data.brand+(page==='exam'?' | 大会解答':' | 公式サイト');frame.title=document.title;return;}
+  if(e.data.type!=='kmc-navigation'||!['home','exam'].includes(e.data.page))return;
   const dest=new URL(location.href);dest.search='';dest.hash='';if(e.data.page==='exam')dest.searchParams.set('page','exam');
   if(dest.href!==location.href)location.assign(dest.href);
 });
