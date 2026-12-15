@@ -4,7 +4,7 @@
 <body><header><nav aria-label="ページ切替"><a id="home" href="./">ホーム</a><a id="exam" href="?page=exam">大会解答</a></nav><a class="fallback" id="direct" target="_blank" rel="noopener noreferrer">表示できない場合（直接開く）</a></header>
 <iframe id="kmc" title="数学大会"></iframe><noscript>JavaScriptを有効にしてから再読み込みしてください。</noscript>
 <script>
-const GAS_URL = "https://script.google.com/a/macros/tsukukoma-gafe.org/s/AKfycbxtFwAfc7pPu0Bg3hgrKthSuWPS2cehnOuwdbUHOM0NFuSdp_I-l4KVEVqGDvxNQYBM4w/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbywr0WMXzJXuafsDMy4YWyoZCX3eiJfmHOu-l5k-hh7bcKKnRKAHqTCB6IymiSaubAG/exec";
 const frame=document.getElementById('kmc');
 const current=new URL(location.href);
 const page=current.searchParams.get('page')==='exam'?'exam':'home';
