@@ -34,5 +34,6 @@ window.addEventListener('message',e=>{
   const dest=new URL(location.href);dest.search='';dest.hash='';if(e.data.page==='exam')dest.searchParams.set('page','exam');
   if(dest.href!==location.href)location.assign(dest.href);
 });
+if(page==='exam')frame.setAttribute('allow', "camera https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com");
 frame.src=embed.href;
 </script></body></html>
