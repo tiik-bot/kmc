@@ -24,10 +24,15 @@ if(page==='exam')document.title='大会解答 | KMC（Kernel Math Contest）';
 const embed=new URL(direct);embed.searchParams.set('embed','1');
 // Accept only navigation messages from the GAS frame or one of its nested frames.
 function isChildOfFrame(w){try{for(let i=0;w&&i<8;i++){if(w===frame.contentWindow)return true;const parent=w.parent;if(parent===w)return false;w=parent;}}catch(e){}return false;}
+// Anonymous visit identifier is kept only in this browser. No raw referrer is sent.
+const analyticsConfig=(()=>{let enabled=false,id='';const flag=current.searchParams.get('analytics');try{if(flag==='off'){localStorage.setItem('kmc-analytics-optout','1');localStorage.removeItem('kmc-analytics-id');}else if(flag==='on'){localStorage.removeItem('kmc-analytics-optout');}enabled=localStorage.getItem('kmc-analytics-optout')!=='1'&&navigator.doNotTrack!=='1'&&navigator.globalPrivacyControl!==true;if(enabled){id=localStorage.getItem('kmc-analytics-id')||'';if(!/^[a-f0-9]{32}$/.test(id)){id=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');localStorage.setItem('kmc-analytics-id',id);}}}catch(e){enabled=false;}if(flag==='off'||flag==='on'){current.searchParams.delete('analytics');try{history.replaceState(null,'',current.href);}catch(e){}if(flag==='off')document.querySelector('.site-summary').textContent='このブラウザのアクセス集計は無効です';else document.querySelector('.site-summary').textContent='アクセス集計の設定を更新しました';}
+let source='direct';try{if(document.referrer){const r=new URL(document.referrer),h=r.hostname.toLowerCase();source=r.origin===location.origin?'internal':/(^|\.)google\.[a-z.]+$/.test(h)?'google':/(^|\.)(bing\.com|yahoo\.co\.jp|yahoo\.com|duckduckgo\.com)$/.test(h)?'search':/(^|\.)(x\.com|twitter\.com|instagram\.com|facebook\.com|t\.co|discord\.com|line\.me)$/.test(h)?'social':'other';}}catch(e){source='other';}
+const ua=navigator.userAgent||'',device=/iPad|Tablet/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua))?'tablet':/Mobile|iPhone|iPod|Android/i.test(ua)?'mobile':'pc';return {type:'kmc-analytics-config',enabled,id,device,source};})();
 window.addEventListener('message',e=>{
   let host;try{const u=new URL(e.origin);if(u.protocol!=='https:')return;host=u.hostname;}catch(err){return;}
   if(host!=='script.google.com'&&host!=='script.googleusercontent.com'&&!host.endsWith('.googleusercontent.com'))return;
   if(!isChildOfFrame(e.source)||!e.data)return;
+  if(e.data.type==='kmc-analytics-ready'){try{e.source.postMessage(analyticsConfig,e.origin);}catch(err){}return;}
   if(e.data.type==='kmc-brand'&&typeof e.data.brand==='string'&&e.data.brand.length>0&&e.data.brand.length<=60){const brand=e.data.brand==='KMC'?'KMC（Kernel Math Contest）':e.data.brand;document.title=brand+(page==='exam'?' | 大会解答':' | 数学大会 公式サイト');frame.title=document.title;return;}
   if(e.data.type!=='kmc-navigation'||!['home','exam'].includes(e.data.page))return;
   const dest=new URL(location.href);dest.search='';dest.hash='';if(e.data.page==='exam')dest.searchParams.set('page','exam');
