@@ -10,8 +10,8 @@
 <meta property="og:url" content="https://tiik-bot.github.io/math/">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
-<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:white;color:#243246;font:13px system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 16px;border-bottom:1px solid #e2e5e9;flex:none;flex-wrap:wrap}nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}.site-summary{font-size:12px;color:#56616e}a{color:inherit;text-decoration:underline;text-underline-offset:3px}a[aria-current=page]{font-weight:700;text-decoration:none}.fallback{color:#56616e;font-size:12px}iframe{display:block;flex:1;width:100%;min-height:0;border:0}noscript{padding:20px}@media(max-width:500px){header{padding:7px 10px;gap:6px}nav{gap:12px}}</style></head>
-<body><header><nav aria-label="ページ切替"><a id="home" href="./">KMC（Kernel Math Contest）公式サイト</a><a id="exam" href="?page=exam">大会解答</a></nav><span class="site-summary">小学生・中学生・高校生対象の数学大会</span><a class="fallback" id="direct" target="_blank" rel="noopener noreferrer">表示できない場合（直接開く）</a></header>
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:white;color:#243246;font:13px system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 16px;border-bottom:1px solid #e2e5e9;flex:none;flex-wrap:wrap}nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}.site-summary{font-size:12px;color:#56616e}a{color:inherit;text-decoration:underline;text-underline-offset:3px}a[aria-current=page]{font-weight:700;text-decoration:none}iframe{display:block;flex:1;width:100%;min-height:0;border:0}noscript{padding:20px}@media(max-width:500px){header{padding:7px 10px;gap:6px}nav{gap:12px}}</style></head>
+<body><header><nav aria-label="ページ切替"><a id="home" href="./">KMC（Kernel Math Contest）公式サイト</a><a id="exam" href="?page=exam">大会解答</a></nav><span class="site-summary">小学生・中学生・高校生対象の数学大会</span></header>
 <iframe id="kmc" title="KMC（Kernel Math Contest）数学大会"></iframe><noscript>JavaScriptを有効にしてから再読み込みしてください。</noscript>
 <script>
 const GAS_URL = "https://script.google.com/macros/s/AKfycbywr0WMXzJXuafsDMy4YWyoZCX3eiJfmHOu-l5k-hh7bcKKnRKAHqTCB6IymiSaubAG/exec";
@@ -19,7 +19,6 @@ const frame=document.getElementById('kmc');
 const current=new URL(location.href);
 const page=current.searchParams.get('page')==='exam'?'exam':'home';
 const direct=new URL(GAS_URL);if(page==='exam')direct.searchParams.set('page','exam');
-document.getElementById('direct').href=direct.href;
 document.getElementById(page).setAttribute('aria-current','page');
 if(page==='exam')document.title='大会解答 | KMC（Kernel Math Contest）';
 const embed=new URL(direct);embed.searchParams.set('embed','1');
